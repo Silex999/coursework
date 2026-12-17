@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Помещение | Читинка{% endblock %}
+{% block content %}
+<div class="page-title-box"><h4>Помещение в доме {{ house.address }}</h4></div>
+<div class="card"><div class="card-body">
+    <form method="post" class="row g-3">
+        {% csrf_token %}
+        <div class="col-md-3"><label class="form-label">Номер</label><input class="form-control" name="number" required></div>
+        <div class="col-md-3"><label class="form-label">Площадь, м2</label><input class="form-control" name="area" required></div>
+        <div class="col-md-3"><label class="form-label">Плательщик</label><input class="form-control" name="owner_name" required></div>
+        <div class="col-md-3"><label class="form-label">Лицевой счёт</label><input class="form-control" name="account_number" required></div>
+        <div class="col-12"><button class="btn btn-primary" type="submit">Открыть счёт</button></div>
+    </form>
+</div></div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Сводка | Кабинет{% endblock %}
+{% block content %}
+<div class="page-title-box"><h4>Кабинет жителя</h4></div>
+{% if billing_error %}
+<div class="alert alert-warning">Расчёт недоступен: {{ billing_error }}</div>
+{% endif %}
+{% if account %}
+<div class="card"><div class="card-body">
+    <h5>Лицевой счёт {{ account.number }}</h5>
+    <p>{{ account.address }}</p>
+    <p>Сальдо из расчёта: {{ account.balance }} руб.</p>
+    <a class="btn btn-primary" href="{% url 'reading_add' %}">Передать показание</a>
+    <a class="btn btn-light" href="{% url 'ticket_add' %}">Сообщить о неисправности</a>
+</div></div>
+{% endif %}
+<div class="card"><div class="card-body">
+    <h5>Заявки из журнала</h5>
+    {% if ticket_error %}
+    <div class="alert alert-warning mb-0">{{ ticket_error }}</div>
+    {% else %}
+    <ul class="list-unstyled mb-0">
+        {% for ticket in tickets %}
+        <li class="mb-2"><a href="{% url 'ticket_detail' ticket.id %}">{{ ticket.address }}</a> - {{ ticket.priority_label }}, {{ ticket.status_label }}{% if ticket.result %} - результат записан{% endif %}</li>
+        {% empty %}<li>Заявок по этому счёту нет.</li>{% endfor %}
+    </ul>
+    {% endif %}
+</div></div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Претензии | Читинка{% endblock %}
+{% block content %}
+<div class="page-title-box"><h4>Претензии по долгу</h4></div>
+<div class="card"><div class="card-body">
+    <h5>Счета с положительным сальдо</h5>
+    <table class="table">
+        <thead><tr><th>Счёт</th><th>Плательщик</th><th>Сальдо</th><th></th></tr></thead>
+        <tbody>
+        {% for row in debts %}
+        <tr>
+            <td>{{ row.account.number }}</td>
+            <td>{{ row.account.owner_name }}</td>
+            <td>{{ row.balance }}</td>
+            <td>
+                <form method="post" action="{% url 'claim_send' row.account.id %}">{% csrf_token %}
+                    <button class="btn btn-sm btn-primary" type="submit">Направить претензию</button>
+                </form>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">Долгов нет.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div></div>
+<div class="card"><div class="card-body">
+    <h5>Направленные претензии</h5>
+    <table class="table">
+        <thead><tr><th>Дата</th><th>Счёт</th><th>Сумма</th><th>Статус</th><th></th></tr></thead>
+        <tbody>
+        {% for claim in claims %}
+        <tr>
+            <td>{{ claim.created_at|date:"d.m.Y" }}</td>
+            <td>{{ claim.account.number }}</td>
+            <td>{{ claim.amount }}</td>
+            <td>{{ claim.get_status_display }}</td>
+            <td>
+                {% if claim.status == 'sent' %}
+                <form method="post" action="{% url 'claim_court' claim.id %}">{% csrf_token %}
+                    <button class="btn btn-sm btn-outline-danger" type="submit">Проверить оплату и передать в суд</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">Претензий нет.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div></div>
+{% endblock %}

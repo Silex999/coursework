@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Счёт {{ account.number }} | Читинка{% endblock %}
+{% block content %}
+<div class="page-title-box"><h4>Лицевой счёт {{ account.number }}</h4></div>
+<div class="card"><div class="card-body">
+    <p>{{ account.premise }}</p>
+    <p>Плательщик: {{ account.owner_name }}</p>
+    <p>Сальдо: {{ balance }} руб. Положительное сальдо - долг жителя.</p>
+</div></div>
+<div class="row">
+    <div class="col-lg-4">
+        <div class="card"><div class="card-body">
+            <h5>Показания</h5>
+            <ul>{% for item in readings %}<li>{{ item.period|date:"m.Y" }} {{ item.service.name }}: {{ item.value }} {{ item.service.unit }}, {{ item.get_source_display }}</li>{% empty %}<li>Нет показаний.</li>{% endfor %}</ul>
+        </div></div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card"><div class="card-body">
+            <h5>Начисления</h5>
+            <ul>{% for item in charges %}<li>{{ item.period|date:"m.Y" }} {{ item.service.name }}: {{ item.amount }} руб., основание «{{ item.get_basis_display }}»</li>{% empty %}<li>Начислений нет.</li>{% endfor %}</ul>
+        </div></div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card"><div class="card-body">
+            <h5>Оплаты</h5>
+            <ul>{% for item in payments %}<li>{{ item.paid_on|date:"d.m.Y" }}: {{ item.amount }} руб.</li>{% empty %}<li>Оплат нет.</li>{% endfor %}</ul>
+        </div></div>
+    </div>
+</div>
+{% endblock %}

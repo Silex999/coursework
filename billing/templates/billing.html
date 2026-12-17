@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Начисления | Читинка{% endblock %}
+{% block content %}
+<div class="page-title-box d-flex justify-content-between">
+    <h4>Начисления за {{ period|date:"m.Y" }}</h4>
+    <form method="post">{% csrf_token %}<button class="btn btn-primary" type="submit">Рассчитать период</button></form>
+</div>
+<div class="card"><div class="card-body">
+    <table class="table">
+        <thead><tr><th>Счёт</th><th>Услуга</th><th>Объём</th><th>Основание</th><th>Сумма</th></tr></thead>
+        <tbody>
+        {% for item in charges %}
+        <tr>
+            <td>{{ item.account.number }}</td>
+            <td>{{ item.service.name }}</td>
+            <td>{{ item.volume }}</td>
+            <td>{{ item.get_basis_display }}</td>
+            <td>{{ item.amount }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">За этот период начислений ещё нет.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div></div>
+{% endblock %}

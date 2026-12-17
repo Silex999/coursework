@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Показания | Читинка{% endblock %}
+{% block content %}
+<div class="page-title-box"><h4>Показание за {{ period|date:"m.Y" }}</h4></div>
+<div class="card"><div class="card-body">
+    <form method="post" class="row g-3">
+        {% csrf_token %}
+        <div class="col-md-4">
+            <label class="form-label">Лицевой счёт</label>
+            <select class="form-select" name="account">
+                {% for account in accounts %}<option value="{{ account.id }}">{{ account.number }} - {{ account.owner_name }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Услуга</label>
+            <select class="form-select" name="service">
+                {% for service in services %}{% if service.code != 'keep' %}<option value="{{ service.id }}">{{ service.name }}</option>{% endif %}{% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Объём за период</label>
+            <input class="form-control" name="value" required>
+        </div>
+        <div class="col-12"><button class="btn btn-primary" type="submit">Записать</button></div>
+    </form>
+</div></div>
+{% endblock %}

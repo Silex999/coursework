@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Дома | Читинка{% endblock %}
+{% block content %}
+<div class="page-title-box"><h4>Дома</h4></div>
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card"><div class="card-body">
+            <table class="table">
+                <thead><tr><th>Адрес</th><th>Помещений</th><th></th></tr></thead>
+                <tbody>
+                {% for house in houses %}
+                <tr>
+                    <td>{{ house.address }}</td>
+                    <td>{{ house.premises.count }}</td>
+                    <td><a href="{% url 'premise_add' house.id %}">Открыть помещение</a></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3">Домов пока нет.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div></div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card"><div class="card-body">
+            <h5>Новый дом</h5>
+            <form method="post">
+                {% csrf_token %}
+                <input class="form-control mb-2" name="address" placeholder="Адрес" required>
+                <button class="btn btn-primary" type="submit">Добавить</button>
+            </form>
+        </div></div>
+    </div>
+</div>
+{% endblock %}

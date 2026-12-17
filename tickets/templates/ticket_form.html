@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Новая заявка | Журнал{% endblock %}
+{% block content %}
+<div class="page-title-box"><h4>Заявка от диспетчера</h4></div>
+<div class="card"><div class="card-body">
+    {% if billing_error %}
+    <div class="alert alert-warning">Список счетов из расчёта недоступен: {{ billing_error }} Адрес можно вписать вручную.</div>
+    {% endif %}
+    <form method="post" class="row g-3">
+        {% csrf_token %}
+        <div class="col-md-6">
+            <label class="form-label">Лицевой счёт из расчёта</label>
+            <select class="form-select" name="account_number">
+                <option value="">Не выбран</option>
+                {% for account in accounts %}<option value="{{ account.number }}">{{ account.label }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Адрес, если счёт не выбран</label>
+            <input class="form-control" name="address">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Приоритет</label>
+            <select class="form-select" name="priority">
+                <option value="normal">Текущая</option>
+                <option value="accident">Авария</option>
+            </select>
+        </div>
+        <div class="col-12">
+            <label class="form-label">Что случилось</label>
+            <textarea class="form-control" name="text" rows="4" required></textarea>
+        </div>
+        <div class="col-12"><button class="btn btn-primary" type="submit">Записать заявку</button></div>
+    </form>
+</div></div>
+{% endblock %}

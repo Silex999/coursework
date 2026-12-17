@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Показание | Кабинет{% endblock %}
+{% block content %}
+<div class="page-title-box"><h4>Показание по счёту {{ account_number }}</h4></div>
+<div class="card"><div class="card-body">
+    {% if billing_error %}<div class="alert alert-warning">{{ billing_error }}</div>{% endif %}
+    <form method="post" class="row g-3">
+        {% csrf_token %}
+        <div class="col-md-6">
+            <label class="form-label">Услуга</label>
+            <select class="form-select" name="service_code">
+                {% for service in services %}<option value="{{ service.code }}">{{ service.name }}, {{ service.unit }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Объём за период</label>
+            <input class="form-control" name="value" required>
+        </div>
+        <div class="col-12"><button class="btn btn-primary" type="submit">Передать в расчёт</button></div>
+    </form>
+</div></div>
+{% endblock %}

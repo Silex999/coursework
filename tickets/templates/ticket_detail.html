@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Заявка | Журнал{% endblock %}
+{% block content %}
+<div class="page-title-box"><h4>Заявка по адресу {{ ticket.address }}</h4></div>
+<div class="card"><div class="card-body">
+    <p>{{ ticket.text }}</p>
+    <p>Приоритет: {{ ticket.get_priority_display }}. Статус: {{ ticket.get_status_display }}.</p>
+    {% if ticket.account_number %}<p>Лицевой счёт: {{ ticket.account_number }}</p>{% endif %}
+    {% if ticket.author_name %}<p>Сообщил: {{ ticket.author_name }}</p>{% endif %}
+    {% if ticket.result %}
+    <div class="alert alert-success">Результат: {{ ticket.result }}</div>
+    {% endif %}
+    {% if can_manage and ticket.status != 'done' %}
+    <form method="post" class="row g-2">
+        {% csrf_token %}
+        <div class="col-12">
+            <button class="btn btn-light" name="action" value="plan" type="submit">Поставить в план</button>
+            <button class="btn btn-warning" name="action" value="start" type="submit">Взять в работу</button>
+        </div>
+        <div class="col-md-8"><input class="form-control" name="result" placeholder="Результат выполнения"></div>
+        <div class="col-md-4"><button class="btn btn-success" name="action" value="close" type="submit">Закрыть заявку</button></div>
+    </form>
+    {% endif %}
+</div></div>
+{% endblock %}

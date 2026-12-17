@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Сводка | Журнал заявок{% endblock %}
+{% block content %}
+<div class="page-title-box d-sm-flex align-items-center justify-content-between">
+    <h4 class="mb-sm-0">Сводка журнала</h4>
+    <span class="text-muted">{{ role_label }}</span>
+</div>
+<div class="row">
+    <div class="col-md-4">
+        <div class="card"><div class="card-body">
+            <p class="text-muted mb-1">Открытые заявки</p>
+            <h4>{{ open_count }}</h4>
+        </div></div>
+    </div>
+</div>
+<div class="card"><div class="card-body">
+    <h5>Открытые заявки</h5>
+    <ul class="list-unstyled mb-0">
+        {% for ticket in open_tickets %}
+        <li class="mb-2"><a href="{% url 'ticket_detail' ticket.id %}">{{ ticket.address }}</a> - {{ ticket.get_priority_display }}, {{ ticket.get_status_display }}</li>
+        {% empty %}<li>Открытых заявок нет.</li>{% endfor %}
+    </ul>
+</div></div>
+{% endblock %}

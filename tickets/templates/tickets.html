@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Заявки | Журнал{% endblock %}
+{% block content %}
+<div class="page-title-box d-flex justify-content-between">
+    <h4>Журнал заявок</h4>
+    {% if request.user.profile.role == 'dispatcher' or request.user.profile.role == 'director' %}
+    <a class="btn btn-primary" href="{% url 'ticket_add' %}">Новая заявка</a>
+    {% endif %}
+</div>
+<div class="card"><div class="card-body">
+    <table class="table">
+        <thead><tr><th>Когда</th><th>Адрес</th><th>Счёт</th><th>Приоритет</th><th>Статус</th><th>Текст</th></tr></thead>
+        <tbody>
+        {% for ticket in tickets %}
+        <tr>
+            <td>{{ ticket.created_at|date:"d.m.Y H:i" }}</td>
+            <td><a href="{% url 'ticket_detail' ticket.id %}">{{ ticket.address }}</a></td>
+            <td>{{ ticket.account_number }}</td>
+            <td>{{ ticket.get_priority_display }}</td>
+            <td>{{ ticket.get_status_display }}</td>
+            <td>{{ ticket.text|truncatechars:80 }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">Заявок нет.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div></div>
+{% endblock %}

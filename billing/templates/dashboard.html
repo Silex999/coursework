@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Сводка | Расчёт{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+            <h4 class="mb-sm-0">Сводка расчёта</h4>
+            <span class="text-muted">{{ role_label }}</span>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4">
+        <div class="card"><div class="card-body">
+            <p class="text-muted mb-1">Дома</p>
+            <h4>{{ houses }}</h4>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card"><div class="card-body">
+            <p class="text-muted mb-1">Счета с долгом</p>
+            <h4>{{ debt_count }}</h4>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card"><div class="card-body">
+            <p class="text-muted mb-1">Расчётный период</p>
+            <h4>{{ period|date:"m.Y" }}</h4>
+        </div></div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card"><div class="card-body">
+            <h5>Счета с долгом</h5>
+            <ul class="list-unstyled mb-0">
+                {% for row in debt_accounts %}
+                <li class="mb-2"><a href="{% url 'account_detail' row.account.id %}">{{ row.account.number }}</a> - {{ row.balance }} руб.</li>
+                {% empty %}<li>Долгов нет.</li>{% endfor %}
+            </ul>
+        </div></div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card"><div class="card-body">
+            <h5>Открытые заявки из журнала</h5>
+            {% if ticket_error %}
+            <div class="alert alert-warning mb-0">{{ ticket_error }} Журнал заявок должен быть запущен на порту 8001.</div>
+            {% else %}
+            <ul class="list-unstyled mb-0">
+                {% for ticket in open_tickets %}
+                <li class="mb-2">{{ ticket.address }} - {{ ticket.priority_label }}, {{ ticket.status_label }}</li>
+                {% empty %}<li>Открытых заявок нет.</li>{% endfor %}
+            </ul>
+            {% endif %}
+        </div></div>
+    </div>
+</div>
+{% endblock %}
