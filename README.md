@@ -2,7 +2,7 @@
 ПИ-23 Шемелин А.О.
 
 Запуск проекта:
-powershell -ExecutionPolicy Bypass -File .\start.ps1 \n
+powershell -ExecutionPolicy Bypass -File .\start.ps1 <br>
 py -m pip install -r cabinet\requirements.txt
 
 Адреса:
